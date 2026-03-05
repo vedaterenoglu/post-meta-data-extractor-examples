@@ -1,0 +1,25 @@
+{
+  "name": "post-meta-data-extractor-examples",
+  "private": true,
+  "workspaces": [
+    "nextjs-react",
+    "nuxt-vue",
+    "tanstack-start-react",
+    "tanstack-start-solid"
+  ],
+  "scripts": {
+    "dev:nextjs": "npm run -w nextjs-react dev",
+    "build:nextjs": "npm run -w nextjs-react build",
+    "lint:nextjs": "npm run -w nextjs-react lint",
+    "dev:nuxt": "npm run -w nuxt-vue dev",
+    "build:nuxt": "npm run -w nuxt-vue build",
+    "dev:tanstack-react": "npm run -w tanstack-start-react dev",
+    "build:tanstack-react": "npm run -w tanstack-start-react build",
+    "lint:tanstack-react": "npm run -w tanstack-start-react lint",
+    "dev:tanstack-solid": "npm run -w tanstack-start-solid dev",
+    "build:tanstack-solid": "npm run -w tanstack-start-solid build",
+    "lint:tanstack-solid": "npm run -w tanstack-start-solid lint",
+    "lint:all": "npm run lint:nextjs && npm run lint:tanstack-react && npm run lint:tanstack-solid",
+    "build:all": "npm run build:nextjs && npm run build:nuxt && npm run build:tanstack-react && npm run build:tanstack-solid"
+  }
+}

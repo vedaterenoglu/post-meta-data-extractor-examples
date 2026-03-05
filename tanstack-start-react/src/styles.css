@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.app-bg {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e293b, #030712 55%);
+}
+
+.top-shell,
+.sidebar-shell,
+.main-card,
+.footer-shell {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.top-shell {
+  backdrop-filter: blur(6px);
+}
+
+.sidebar-shell .nav-link {
+  color: #e2e8f0;
+}
+
+.sidebar-shell .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-shell .nav-link.active {
+  background: rgba(34, 211, 238, 0.2);
+  color: #a5f3fc;
+}
+
+.dropzone {
+  display: flex;
+  align-items: stretch;
+  min-height: 180px;
+  border: 2px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dropzone.drag-over {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.dropzone.has-content {
+  border-style: solid;
+  background: rgba(2, 6, 23, 0.55);
+  min-height: 260px;
+}
+
+.dropzone:not(.has-content) {
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone .empty-state {
+  width: 100%;
+  min-height: 130px;
+}
+
+textarea.markdown-area {
+  width: 100%;
+  min-height: clamp(220px, 34vh, 340px);
+  resize: vertical;
+  background-color: #020617;
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.18);
+  font-family: var(--font-mono);
+  line-height: 1.45;
+}
+
+input[data-slot="input"],
+textarea[data-slot="textarea"] {
+  background-color: #020617;
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.footer-shell a {
+  color: #67e8f9;
+}
+
+.footer-shell a:hover {
+  color: #a5f3fc;
+}

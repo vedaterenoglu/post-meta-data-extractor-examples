@@ -1,0 +1,613 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --sea-ink: #e7f6f4;
+  --sea-ink-soft: #9eb7b8;
+  --lagoon: #3ec4b7;
+  --lagoon-deep: #20a59a;
+  --palm: #2f8d66;
+  --sand: #0d1722;
+  --foam: #101d2d;
+  --surface: rgba(17, 29, 43, 0.78);
+  --surface-strong: rgba(22, 36, 53, 0.92);
+  --line: rgba(150, 190, 199, 0.22);
+  --inset-glint: rgba(255, 255, 255, 0.06);
+  --kicker: rgba(104, 214, 186, 0.94);
+  --bg-base: #08111c;
+  --header-bg: rgba(8, 17, 28, 0.84);
+  --chip-bg: rgba(14, 27, 40, 0.92);
+  --chip-line: rgba(96, 182, 176, 0.32);
+  --link-bg-hover: rgba(23, 39, 56, 0.9);
+  --hero-a: rgba(62, 196, 183, 0.22);
+  --hero-b: rgba(37, 130, 96, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--sea-ink);
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--bg-base);
+  background:
+    radial-gradient(1100px 620px at -8% -10%, var(--hero-a), transparent 58%),
+    radial-gradient(1050px 620px at 112% -12%, var(--hero-b), transparent 62%),
+    radial-gradient(720px 380px at 50% 115%, rgba(79, 184, 178, 0.1), transparent 68%),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--sand) 68%, white) 0%,
+      var(--foam) 44%,
+      var(--bg-base) 100%
+    );
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--lagoon-deep);
+  text-decoration-color: rgba(50, 143, 151, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: #246f76;
+}
+
+code {
+  font-size: 0.9em;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface-strong) 90%, black 10%);
+  border-radius: 7px;
+  padding: 2px 7px;
+}
+
+.page-wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.display-title {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.island-shell {
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, var(--surface-strong), var(--surface));
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    0 22px 44px rgba(30, 90, 72, 0.1),
+    0 6px 18px rgba(23, 58, 64, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.feature-card {
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--surface-strong) 93%, white 7%),
+    var(--surface)
+  );
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    0 18px 34px rgba(30, 90, 72, 0.1),
+    0 4px 14px rgba(23, 58, 64, 0.06);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+}
+
+.nav-shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-grid {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.8rem;
+  flex: 1;
+}
+
+@media (min-width: 1024px) {
+  .app-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--chip-line);
+  background: var(--chip-bg);
+  padding: 0.5rem 0.875rem;
+  color: var(--sea-ink);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(30, 90, 72, 0.08);
+}
+
+.brand-dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #56c6be, #7ed3bf);
+}
+
+.brand-title {
+  font-size: 1.04rem;
+  line-height: 1;
+}
+
+.island-kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.69rem;
+  color: var(--kicker);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--sea-ink-soft);
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--lagoon), #7ed3bf);
+  transition: transform 170ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--sea-ink);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.rise-in {
+  animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.menu-toggle {
+  font-size: 1.18rem;
+  line-height: 1;
+  min-width: 2.7rem;
+}
+
+.side-panel {
+  border-radius: 1.1rem;
+  padding: 0.95rem;
+  align-self: start;
+}
+
+@media (min-width: 1024px) {
+  .side-panel {
+    position: sticky;
+    top: 5.1rem;
+  }
+}
+
+.side-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.side-link {
+  display: block;
+  border-radius: 0.7rem;
+  padding: 0.5rem 0.68rem;
+  color: var(--sea-ink-soft);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.side-link:hover {
+  background: var(--link-bg-hover);
+  color: var(--sea-ink);
+  transform: translateX(1px);
+}
+
+.side-link.is-active {
+  background: color-mix(in oklab, var(--chip-bg) 78%, var(--lagoon) 22%);
+  color: var(--sea-ink);
+}
+
+.side-link-accent {
+  color: color-mix(in oklab, var(--lagoon) 72%, white 28%);
+  background: color-mix(in oklab, var(--chip-bg) 72%, var(--lagoon) 28%);
+}
+
+.section-separator {
+  border: 0;
+  height: 1px;
+  margin: 0.6rem 0;
+  background: var(--line);
+}
+
+.main-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-head {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.08;
+  color: color-mix(in oklab, var(--sea-ink) 90%, #114f57 10%);
+}
+
+.hero-copy {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--sea-ink-soft);
+}
+
+.editor-panel {
+  border-radius: 1.25rem;
+  padding: 1.1rem;
+}
+
+.field-stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.required {
+  color: #b23c4f;
+}
+
+.dropzone {
+  min-height: 15rem;
+  border-radius: 0.95rem;
+  border: 2px dashed color-mix(in oklab, var(--sea-ink) 22%, transparent);
+  background: color-mix(in oklab, var(--surface-strong) 92%, black 8%);
+  padding: 0.8rem;
+  transition: border-color 170ms ease, background-color 170ms ease;
+}
+
+.dropzone-active {
+  border-color: var(--lagoon);
+  background: color-mix(in oklab, var(--surface-strong) 80%, var(--lagoon) 20%);
+}
+
+.dropzone-placeholder {
+  min-height: 13.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  color: var(--sea-ink-soft);
+}
+
+.dropzone-note {
+  margin: 0;
+  font-size: 0.76rem;
+}
+
+.editor-textarea {
+  width: 100%;
+  min-height: 15rem;
+  resize: vertical;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--sea-ink) 20%, transparent);
+  background: color-mix(in oklab, var(--surface-strong) 96%, black 4%);
+  color: var(--sea-ink);
+  padding: 0.8rem 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.editor-textarea:focus {
+  border-color: var(--lagoon-deep);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lagoon) 25%, transparent);
+}
+
+.form-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.84rem;
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--sea-ink) 20%, transparent);
+  background: color-mix(in oklab, var(--surface-strong) 95%, black 5%);
+  color: var(--sea-ink);
+  padding: 0.56rem 0.72rem;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.field-input:focus {
+  border-color: var(--lagoon-deep);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lagoon) 25%, transparent);
+}
+
+.field-checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: end;
+  font-size: 0.84rem;
+  min-height: 2.3rem;
+}
+
+.field-checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--lagoon-deep);
+}
+
+.editor-actions {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.btn-soft,
+.btn-primary {
+  border-radius: 0.72rem;
+  border: 1px solid transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  transition: all 170ms ease;
+}
+
+.btn-soft {
+  border-color: color-mix(in oklab, var(--sea-ink) 16%, transparent);
+  background: color-mix(in oklab, var(--chip-bg) 94%, black 6%);
+  color: var(--sea-ink);
+}
+
+.btn-soft:hover {
+  background: var(--link-bg-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  border-color: color-mix(in oklab, var(--palm) 22%, transparent);
+  background: linear-gradient(
+    130deg,
+    color-mix(in oklab, var(--lagoon) 74%, white 26%),
+    color-mix(in oklab, var(--palm) 72%, white 28%)
+  );
+  color: #062426;
+  box-shadow: 0 10px 20px rgba(47, 106, 74, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px rgba(47, 106, 74, 0.26);
+}
+
+.btn-primary:disabled {
+  cursor: not-allowed;
+  background: color-mix(in oklab, var(--surface-strong) 90%, black 10%);
+  color: color-mix(in oklab, var(--sea-ink-soft) 78%, black 22%);
+  box-shadow: none;
+}
+
+.notice-success {
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--palm) 35%, transparent);
+  background: color-mix(in oklab, var(--surface-strong) 82%, var(--palm) 18%);
+  color: color-mix(in oklab, #9ad8bf 82%, white 18%);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.2rem 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--sea-ink-soft);
+}
+
+.footer-link {
+  color: var(--lagoon-deep);
+}
+
+.footer-link:hover {
+  color: color-mix(in oklab, var(--lagoon-deep) 85%, black 15%);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgba(13, 33, 37, 0.42);
+  backdrop-filter: blur(5px);
+}
+
+.modal-card {
+  width: min(44rem, 100%);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.modal-step-list {
+  margin: 0;
+  padding: 0.85rem;
+  list-style: none;
+  display: grid;
+  gap: 0.68rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface-strong) 94%, black 6%);
+}
+
+.modal-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.62rem;
+}
+
+.step-indicator {
+  margin-top: 0.08rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+.step-running {
+  background: color-mix(in oklab, var(--sea-ink-soft) 44%, black 56%);
+  color: var(--sea-ink);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.step-success {
+  background: color-mix(in oklab, var(--palm) 30%, black 70%);
+  color: #80d2ae;
+}
+
+.step-warning {
+  background: color-mix(in oklab, #d79431 30%, black 70%);
+  color: #ffd38c;
+}
+
+.step-error {
+  background: color-mix(in oklab, #c95161 30%, black 70%);
+  color: #ffb9c2;
+}
+
+.modal-step-copy {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.modal-step-message {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--sea-ink);
+}
+
+.modal-step-detail {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--sea-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+/* Keep hidden sidebar from pushing layout on mobile when toggled off. */
+@media (max-width: 1023px) {
+  .side-panel.hidden {
+    display: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

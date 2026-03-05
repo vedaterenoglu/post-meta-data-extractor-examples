@@ -1,0 +1,21 @@
+{
+  "name": "nuxt-vue",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "nuxt": "^4.3.1",
+    "openai": "^6.25.0",
+    "post-meta-extractor": "^0.2.0-beta.2",
+    "vue": "^3.5.29",
+    "vue-router": "^4.6.4",
+    "zod": "^4.3.6"
+  }
+}

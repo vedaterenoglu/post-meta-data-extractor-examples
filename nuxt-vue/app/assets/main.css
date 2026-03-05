@@ -1,0 +1,99 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --bs-body-bg: #030712;
+  --bs-body-color: #e5e7eb;
+  --bs-border-color: rgba(255, 255, 255, 0.14);
+}
+
+body {
+  background: radial-gradient(circle at top, #1e293b, #030712 55%);
+  min-height: 100vh;
+}
+
+.top-shell,
+.sidebar-shell,
+.main-card,
+.footer-shell {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.top-shell {
+  backdrop-filter: blur(6px);
+}
+
+.sidebar-shell .nav-link {
+  color: #e2e8f0;
+  border-radius: 0.5rem;
+}
+
+.sidebar-shell .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-shell .nav-link.active {
+  background: rgba(34, 211, 238, 0.2);
+  color: #a5f3fc;
+}
+
+.dropzone {
+  display: flex;
+  align-items: stretch;
+  min-height: 180px;
+  border: 2px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dropzone.drag-over {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.dropzone.has-content {
+  border-style: solid;
+  background: rgba(2, 6, 23, 0.55);
+  min-height: 260px;
+}
+
+.dropzone:not(.has-content) {
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone .empty-state {
+  width: 100%;
+  min-height: 130px;
+}
+
+.dropzone textarea.markdown-area.form-control {
+  width: 100%;
+  min-height: clamp(220px, 34vh, 340px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.form-control,
+.form-check-input,
+textarea.form-control {
+  background-color: #020617;
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.form-control:focus,
+.form-check-input:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 0.2rem rgba(34, 211, 238, 0.2);
+}
+
+.footer-shell a {
+  color: #67e8f9;
+}
+
+.footer-shell a:hover {
+  color: #a5f3fc;
+}
